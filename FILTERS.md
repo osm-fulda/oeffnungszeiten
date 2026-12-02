@@ -494,6 +494,13 @@ No hours in a plain fetch → render the page before concluding anything (Step 2
 one → the filter is `json:$..openingHoursSpecification` (or `$..openingHours`), and then check that
 the values differ per day and are not the `Monday,…,Sunday 09:00-17:00` boilerplate.
 
+**A placeholder that names its source → watch the source.** Some pages ship the content as an
+empty element and fetch it by XHR from a URL in the markup: Shopware 5's "Einkaufswelten" carry
+`data-controllerUrl="/widgets/emotion/…"` with `data-ajax="true"`. That URL answers a plain
+fetch, so the watch points there and needs no browser. The wizard follows such a URL by itself
+whenever the fragment names more of the week than the page does, and writes the page it came
+from into `note`. Matratzen Concord's Uberall API is the same move made by hand.
+
 **Empty in plain HTML → render it.** One throwaway browser is enough, and the wizard finds it on the
 default port:
 
