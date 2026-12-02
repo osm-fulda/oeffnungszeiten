@@ -1,0 +1,14 @@
+{
+ "added": "2026-12-02",
+ "captured_sample": "Unser Laden in Fulda ist mittendrinNur wenige Schritte vom Uniplatz und nur 5 Minuten vom Hauptbahnhof entfernt, finden Sie unseren wunderschönen \"Urgeschmacks\"laden. Hier können Sie alle Produkte pro",
+ "filter": "xpath:(//p[contains(normalize-space(.),\"Öffnungszeiten\")])",
+ "lang": "de",
+ "name": "Der feine Vanilleladen",
+ "note": "Die Seite https://www.vanilleladen.de/oeffnungszeiten-anfahrt lädt ihren Inhalt erst per JavaScript nach, von dieser URL. Der Watch liest sie direkt, ohne Browser. Baut der Betrieb die Seite um, ändert sich die URL; dann meldet der Filter-Ausfall das.",
+ "osm_id": "node/10282098407",
+ "schema": 1,
+ "tags": [
+  "fulda-shop"
+ ],
+ "url": "https://www.vanilleladen.de/widgets/emotion/index/emotionId/18/secret//controllerName/campaign"
+}
