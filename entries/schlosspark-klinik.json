@@ -1,9 +1,10 @@
 {
  "added": "2026-09-20",
- "captured_sample": "Natur­heilkunde & Natur­medizin Praxis 0 66 54 / 96 09 50 praxis@dr-von-rosen.de Öffnungszeiten Mo - Fr 08:00 - 13:00 Uhr Di u Do 15:00 - 18:30 Uhr Sa nach Vereinbarung Klinik 0 66 54 / 160 klinik@dr-",
- "filter": "xpath://*[@id=\"intro\"]",
+ "captured_sample": "Praxis 0 66 54 / 960 950 Mo – Fr08:00 – 13:00 Uhr Di u. Do15:00 – 18:30 Uhr Sanach Vereinbarung praxis@dr-von-rosen.de Klinik 0 66 54 / 160 Mo – Fr09:00 – 12:00 Uhr klinik@dr-von-rosen.de",
+ "filter": "xpath://div[contains(concat(\" \",normalize-space(@class),\" \"),\" hero__contact \")]",
  "lang": "de",
  "name": "Schlosspark-Klinik",
+ "note": "2026-12-08: #intro trug die wechselnde Angebotskarte (freie Zimmer, Last-Minute); jetzt nur der Kontaktblock mit Praxis- und Klinikzeiten.",
  "osm_id": "way/87265843",
  "schema": 1,
  "tags": [

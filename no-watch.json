@@ -3215,6 +3215,42 @@
    "recheck": "2027-05-27",
    "note": "Seite der Direktion Verkehrssicherheit/Sonderdienste mit Telefon und E-Mail der Autobahnstation, keine Zeiten. Gerendert am 27.11.2026.",
    "osm_id": "way/416609751"
+  },
+  {
+   "url": "https://www.obi.de/markt/fulda",
+   "name": "OBI",
+   "reason": "datacenter-block",
+   "established": "2026-12-08",
+   "recheck": "on-relocation",
+   "note": "Aus dem Pod 404 (3,9 kB), vom Heimanschluss 200 mit der Marktseite; gemessen 08.12.2026, eine Anfrage je Seite.",
+   "osm_id": "node/1406092124"
+  },
+  {
+   "url": "https://www.bahnhof.de/fulda/einkaufen-und-essen/mea-mea-lounge",
+   "name": "Mea-Mea-Lounge",
+   "reason": "site-unreachable",
+   "established": "2026-12-08",
+   "recheck": "2027-03-08",
+   "note": "bahnhof.de leitet auf db.info um, dort 404; die Ladenliste des Bahnhofs Fulda nennt die Lounge nicht mehr. Möglicherweise geschlossen, vor Ort prüfen.",
+   "osm_id": "way/1284529868"
+  },
+  {
+   "url": "https://www.hussain-werbung.de/",
+   "name": "Hussain Werbe- und Autofolien",
+   "reason": "site-unreachable",
+   "established": "2026-12-08",
+   "recheck": "2027-03-08",
+   "note": "www.hussain-werbung.de hat keinen DNS-Eintrag mehr, die Domain ohne www antwortet mit einem leeren 403, vom Pod und vom Heimanschluss.",
+   "osm_id": "node/2712237022"
+  },
+  {
+   "url": "https://www.antonius.de/gastronomie-einkaufen/biergarten-stadtblick.html",
+   "name": "Biergarten Stadtblick",
+   "reason": "no-hours-on-page",
+   "established": "2026-12-08",
+   "recheck": "2027-04-01",
+   "note": "antonius.de neu aufgebaut: die alte Seite leitet auf die Gastronomie-Übersicht um, der Biergarten hat keine eigene Seite mehr und taucht nur in einem News-Beitrag auf. Saisonbetrieb, im Frühjahr wieder nachsehen.",
+   "osm_id": "node/13893748716"
   }
  ]
 }
