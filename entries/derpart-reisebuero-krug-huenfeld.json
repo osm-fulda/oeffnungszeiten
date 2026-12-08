@@ -5,11 +5,12 @@
  "filter": "xpath://*[contains(.,\"Mittwoch\") and contains(.,\"Freitag\")][not(.//*[contains(.,\"Mittwoch\") and contains(.,\"Freitag\")])]",
  "lang": "de",
  "name": "DERPART Reisebüro Krug (Hünfeld)",
+ "note": "2026-12-08: derpart.com/huenfeld leitet auf dertour-reisebuero.de um.",
  "osm_id": "way/254162645",
  "schema": 1,
  "tags": [
   "lkfulda-huenfeld",
   "lkfulda-travel_agency"
  ],
- "url": "https://www.derpart.com/huenfeld"
+ "url": "https://www.dertour-reisebuero.de/reisebuero/huenfeld-am-anger-3/"
 }

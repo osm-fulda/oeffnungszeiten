@@ -1,9 +1,10 @@
 {
  "added": "2026-11-08",
  "captured_sample": "Öffnungszeiten: Mo. 10.00 - 18.00 UhrDi. 09.30 - 18.30 UhrMi. GESCHLOSSEN Do. & Fr. 09.30 - 18.30 UhrSa. 09.00 - 14.00 Uhr Wir arbeiten mit Termine!",
- "filter": "xpath://h5[contains(concat(\" \",normalize-space(@class),\" \"),\" mbr-section-title \")]",
+ "filter": "xpath:(//h2[contains(normalize-space(.),\"Öffnungszeiten\")])",
  "lang": "de",
  "name": "Hairfair",
+ "note": "2026-12-08: Neues Layout, die mbr-section-title-Überschrift gibt es nicht mehr; die Zeiten stehen jetzt in der h2 „Öffnungszeiten“ selbst.",
  "osm_id": "node/4917528051",
  "schema": 1,
  "tags": [

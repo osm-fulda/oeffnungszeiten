@@ -1,9 +1,10 @@
 {
  "added": "2026-08-22",
- "captured_sample": "ÖffnungszeitenMontag Montag 07:00 – 22:00 Uhr 07:00 – 22:00 Uhr Dienstag Dienstag 07:00 – 22:00 Uhr 07:00 – 22:00 Uhr Mittwoch Mittwoch 07:00 – 22:00 Uhr 07:00 – 22:00 Uhr Donnerstag Donnerstag 07:00 ",
- "filter": "xpath://*[@id=\"oeffnungszeiten\"]",
+ "captured_sample": "Montag 07:00 – 22:00 Uhr … Samstag 08:00 – 22:00 Uhr Sonntag 08:00 – 22:00 Uhr Öffnungszeiten an Weihnachten / Silvester / Neujahr",
+ "filter": "xpath:(//p[contains(normalize-space(.),\"Öffnungszeit\")])[1]/parent::*/parent::*",
  "lang": "de",
  "name": "Stadtbad Esperanto",
+ "note": "2026-12-08: Die id=\"oeffnungszeiten\" gibt es auf dieser Seite nicht mehr (beim Sportbad Ziehers schon). [1], weil der Block sonst doppelt erfasst wird.",
  "osm_id": "way/138350858",
  "schema": 1,
  "tags": [

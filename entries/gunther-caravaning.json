@@ -1,9 +1,11 @@
 {
  "added": "2026-09-20",
- "captured_sample": "ÖFFNUNGSZEITEN FAHRZEUGVERKAUFMo. – Fr.: 09:30 – 18:00 UhrSa.: 09:30 – 13:00 UhrÖFFNUNGSZEITEN FRITZ BERGER SHOPMo. – Fr.: 09:30 – 18:00 UhrSa.: 09:30 – 13:00 UhrÖFFNUNGSZEITEN SERVICE & WERKSTATTMo. ",
- "filter": "xpath://*[@id=\"c61\"]",
+ "captured_sample": "ÖFFNUNGSZEITEN FAHRZEUGVERKAUFMo. – Fr.: 09:30 – 18:00 UhrSa.: 09:30 – 13:00 Uhr ÖFFNUNGSZEITEN FRITZ BERGER SHOP… ÖFFNUNGSZEITEN SERVICE & WERKSTATTMo. – Fr.: 09:30 – 17:00 Uhr",
+ "fetch_backend": "html_webdriver",
+ "filter": "xpath:(//strong[contains(normalize-space(.),\"ÖFFNUNGSZEITEN\")])/parent::*",
  "lang": "de",
  "name": "Günther Caravaning",
+ "note": "2026-12-08: Die Seite lädt den Inhalt nur noch per JavaScript, ein einfacher Abruf bekommt eine leere Hülle; daher der Browser. #c61 gibt es nicht mehr.",
  "osm_id": "way/1576708554",
  "schema": 1,
  "tags": [

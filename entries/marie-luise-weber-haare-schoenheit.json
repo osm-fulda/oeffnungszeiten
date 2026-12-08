@@ -1,9 +1,10 @@
 {
  "added": "2026-09-29",
- "captured_sample": "Öffnungszeiten Di - Fr 9:00 - 18:00Montag Ruhetag Kontakt + Anfahrt Hahlweg 39 36093 Künzell 0661 - 38 02 16 90 Anfahrt E-Mail",
- "filter": "xpath://div[contains(concat(\" \",normalize-space(@class),\" \"),\" box-grau \")]",
+ "captured_sample": "Nº 06 · Besuch Hahlweg 39 36093 Künzell Di bis Fr geöffnet, Montag Ruhetag Öffnungszeiten MontagRuhetag Dienstag9 bis 18 Uhr … Samstags geöffnet (8 bis 14 Uhr): 5.12., 19.12., 16.1., 13.2., 13.3., 10.4. und 15.5.",
+ "filter": "xpath://div[contains(concat(\" \",normalize-space(@class),\" \"),\" daten \")]",
  "lang": "de",
  "name": "Marie-Luise Weber Haare & Schönheit",
+ "note": "2026-12-08: Neues Layout ohne box-grau. Der Block .daten statt nur .zeiten, weil die geöffneten Samstage als Datumsliste darunter stehen und sich laufend ändern.",
  "osm_id": "node/5318502509",
  "schema": 1,
  "tags": [

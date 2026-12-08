@@ -1,13 +1,14 @@
 {
  "added": "2026-07-26",
- "captured_sample": "Kontakt: antonius Laden An St. Kathrin 4 36041 Fulda Tel.: 0661 - 10 97 480 Mail: laden@antonius.de Unsere Öffnungszeiten Mo. 8.00 bis 18.00 Uhr Di. 8.00 bis 18.00 Uhr Mi. 8.00 bis 18.00 Uhr Do. 8.00 ",
+ "captured_sample": "Mo. - Fr. 8.00 bis 18.00 Uhr Sa. 8.00 bis 14.00 Uhr So. Geschlossen",
  "fetch_backend": "system",
- "filter": "#article-171",
+ "filter": "xpath://div[contains(concat(\" \",normalize-space(@class),\" \"),\" toggler \")][contains(.,\"Öffnung\")]/following-sibling::*[1]",
  "name": "antonius Laden",
+ "note": "2026-12-08: antonius.de neu aufgebaut: neue Adresse, die Zeiten stecken hinter „Öffnungzeiten anzeigen“ (sic).",
  "osm_id": "node/670198272",
  "schema": 1,
  "tags": [
   "fulda-supermarket"
  ],
- "url": "https://www.antonius.de/einkaufen/antonius-laden.html"
+ "url": "https://www.antonius.de/gastronomie-einkaufen/einkaufen/antonius-laden.html"
 }
