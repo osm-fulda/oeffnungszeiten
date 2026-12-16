@@ -10,5 +10,8 @@
   "fulda-bicycle"
  ],
  "url": "https://www.bikenau.de/kontakt.asp",
- "note": "Neu angelegt am 2026-11-25: der alte Anker (ein <p> mit \"Öffnungszeit\") ist bei einem Umbau verschwunden, die Überschrift ist jetzt ein <h3>."
+ "note": "Neu angelegt am 2026-11-25: der alte Anker (ein <p> mit \"Öffnungszeit\") ist bei einem Umbau verschwunden, die Überschrift ist jetzt ein <h3>. 2026-12-16: Das Badge \"Jetzt geöffnet!\" / \"Heute geschlossen!\" (span.label) hängt von der Uhrzeit ab und wird abgezogen.",
+ "subtractive_selectors": [
+  ".label"
+ ]
 }
