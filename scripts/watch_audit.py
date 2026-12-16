@@ -143,6 +143,27 @@ def ignore_overreach(text, patterns, lang):
     return hit, surviving
 
 
+DATED = re.compile(r"\b\d{1,2}\.\s?\d{1,2}\.")
+
+
+def only_dated(swallowed):
+    """True when every discarded hours line names a calendar date.
+
+    A dated line is a one-off — "Heiligabend 24.12. 06.00 - 13.00 Uhr", "Mittwoch 23.12.:
+    10-18 Uhr" — and discarding it is exactly what the holiday pattern in
+    `global_ignore_text` is for. One undated line among them is still overreach. The check
+    runs on the truncated line, so a date beyond the cut counts as undated and still warns.
+
+    >>> only_dated([("p", "Mittwoch 23.12.: 10-18 Uhr"), ("p", "* Sa, 26.12. 2. Weihnachtstag 12:00 – 14:00")])
+    True
+    >>> only_dated([("p", "Mittwoch 23.12.: 10-18 Uhr"), ("p", "Sonntag und Feiertage 11:00 – 22:00")])
+    False
+    >>> only_dated([("p", "Mo - Fr 06.00 - 18.00 Uhr")])
+    False
+    """
+    return bool(swallowed) and all(DATED.search(line) for _, line in swallowed)
+
+
 def short_error(err, limit=240):
     """`last_error` on one line, with the cause kept.
 
@@ -284,7 +305,7 @@ def judge(w, text, stamps, lang, dup_count, patterns=(), since=None, now=None,
                           f"produce a diff every day")
 
     swallowed, surviving = ignore_overreach(text, patterns, lang)
-    if swallowed:
+    if swallowed and not only_dated(swallowed):
         pat, line = swallowed[0]
         if surviving:
             verdict = AMBER if verdict == GREEN else verdict
