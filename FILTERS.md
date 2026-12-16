@@ -311,14 +311,37 @@ business. Prefer this to filtering the whole branch-list widget: one watch per b
 alert names the shop that actually changed.
 
 ### Case 9: site-wide noise classes
-Handled globally, not per watch, via `settings.application.global_ignore_text` (25 patterns):
+Handled globally, not per watch, via `settings.application.global_ignore_text`:
 - German **math captchas** ("bitte addieren", "was ist die summe", "summe aus N und M",
   "wieviel ist N +/- M", "SPAM-Schutz die Zahl N", "3 + 5 = ?"), Divi/Contao contact forms
 - **live open/closed widgets** ("we're open", "closes at N", "öffnet um/bald", "schließt um",
   "derzeit geschlossen", "jetzt geöffnet/geschlossen", "wir öffnen heute um 16:00")
 - the page **echoing our own IP** back (PROSOL `Client-IP:…`)
+- **holiday notices**: a line naming a public holiday (Heiligabend, Silvester, Neujahr, Ostern,
+  Pfingsten, Himmelfahrt, Fronleichnam, Tag der Arbeit, Tag der Deutschen Einheit, Rosenmontag) or a
+  date from 23.12. to 06.01., 1 May or 3 October. One-off hours are not entered in OSM, so these
+  only cost a review each, and they come in waves: twelve Happ branches post the same four lines
+  within days of each other.
 
 Patterns are kept narrow on purpose so a legitimate weekly `Montag: geschlossen` still triggers.
+The holiday pattern carries the most exceptions, each of them taken from a real line it must not
+swallow:
+
+| a line that still counts | why |
+|---|---|
+| `Ab 01.01.27 bleibt unser Geschäft Montags geschlossen!` | `ab` + date, weekday or year announces a lasting change |
+| `Wir öffnen wieder am Karfreitag, 26. März 2027.` | `wieder` ends a seasonal break |
+| `Sonntag und Feiertage : 11:00 – 22:00 uhr` | "Feiertag" alone is part of regular hours, so it is not a keyword |
+| `Feiertage / Brückentage 11:00-19:00 Uhr` | likewise "Brückentag" |
+| `Sommer (1. Mai bis 31. Oktober) · Mi. bis Sa. …` | a weekday range is a regular week; 1 May or 3 October followed by `bis` is a season |
+| `Montag: Ruhetag (außer 28.12.)` | `Ruhetag` is regular |
+| `August-Rosterg-Str. 20` | `Ostern`, `Pfingsten` only as whole words |
+
+The cost is lines that carry the date on one line and the time on the next
+("Montag, Dienstag und Mittwoch (21., 22. und 23.12.):"): only the first is ignored, so such a
+watch still fires, only less often. Advent Saturdays and closures for illness are not holidays
+and still fire. `watch_audit.py` does not count a discarded line as overreach when every
+discarded line carries a date, because that is the pattern doing its job.
 
 Editing global settings has two hard rules, and both are in
 [docs/changedetection.md](./docs/changedetection.md).
