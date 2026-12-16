@@ -1,10 +1,10 @@
 {
  "added": "2026-07-26",
  "captured_sample": "Montags – Samstags 07:00 – 09:00 Uhr",
- "fetch_backend": "html_webdriver",
- "filter": "xpath:(//p[contains(translate(.,\"MONTAG\",\"montag\"),\"montag\")][not(.//p[contains(translate(.,\"MONTAG\",\"montag\"),\"montag\")])])[1]",
+ "fetch_backend": "system",
+ "filter": "xpath://dt[normalize-space(.)=\"Öffnungszeiten\"]/following-sibling::dd[1]",
  "name": "Flora In",
- "note": "Die Zeiten stehen hinter dem Off-Canvas-Panel \"Aktuelle Öffnungszeiten\" (Elementor); die Erkennung hatte sich an der Popup-Trigger-URL #elementor-action… festgehalten. Gerendert, Filter tagverankert auf den Inhalt des Panels.",
+ "note": "2026-12-16: Die Seite ist neu gebaut und liefert die Zeiten statisch in einer <dl> (dt \"Öffnungszeiten\"). Der alte Filter nahm das erste <p> mit \"montag\" und traf samstags die Statuszeile \"Geschlossen – wir öffnen am Montag um 07:00 Uhr\".",
  "osm_id": "node/12500552619",
  "schema": 1,
  "tags": [

@@ -10,5 +10,9 @@
  "tags": [
   "fulda-chemist"
  ],
- "url": "https://www.dm.de/store/d398/fulda/bahnhofstrasse-18"
+ "url": "https://www.dm.de/store/d398/fulda/bahnhofstrasse-18",
+ "subtractive_selectors": [
+  "xpath://*[@data-dmid=\"store-page-openingBanner-changed-openingHours\"]"
+ ],
+ "note": "2026-12-16: Der Hinweis \"Dieser dm-Markt hat am Samstag, 12.12. abweichende Öffnungszeiten\" wandert jede Woche weiter und nennt keine Zeiten; er wird abgezogen. Die Wochentabelle beginnt bei heute, deshalb sortiert."
 }
