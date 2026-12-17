@@ -199,6 +199,14 @@ Only a message that names the page can be threaded: the relay reads the `Webseit
 global `notification_body` already writes. That is deliberate — the body is a global setting, and
 any edit to those re-baselines every watch.
 
+**An alert without a diff is not sent at all.** Editing `global_ignore_text` moves the checksum of
+every watch whose page carries a newly ignored line, while the text stays the same, so each of
+those watches fires once with the header, the guidance and nothing in between. The holiday
+pattern did that to every page with a Christmas notice. The relay recognises a watch alert by
+its `Hinweise:` block and drops it when no page line is left; it answers 200 with
+`"skipped": "empty diff"` and logs the page. A sync note or a manual `/notify` has no such block
+and always goes through.
+
 ## What a message says, and what it does not link
 
 Two rules shape the text, and both were paid for.
