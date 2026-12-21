@@ -1,15 +1,16 @@
 {
  "added": "2026-07-26",
- "captured_sample": "* Di. * Do. * Fr. * Mi. * Mo. * Sa. * So. 08:00 - 21:00 08:00 - 21:00 08:00 - 21:00 08:00 - 21:00 08:00 - 21:00 08:00 - 21:00 geschlossen Öffnungszeiten",
+ "captured_sample": "Mo 08:00-21:00, Tu 08:00-21:00, We 08:00-21:00, Th 08:00-21:00, Fr 08:00-21:00, Sa 08:00-21:00",
  "fetch_backend": "html_webdriver",
- "filter": "xpath:(//h3[contains(normalize-space(.),\"Öffnungszeiten\")])/parent::*",
+ "filter": "json:$..openingHours",
  "name": "Aldi Süd",
- "note": "Faengt dieselben Zeiten ein wie die Filiale Am Emaillierwerk. Zwei getrennte Filialseiten, die zufaellig gleich oeffnen (taeglich 08:00-21:00), kein Textbaustein.",
+ "note": "2026-12-21: JSON-LD statt sichtbarem Block. Die sichtbare Tabelle zeigt die naechsten sieben Tage ab heute und ersetzt die Regelzeit an Feiertagen durch \"geschlossen Sonderoeffnungszeiten\"; das loeste jede Weihnachts- und Osterwoche aus. Das JSON-LD traegt nur die Regelwoche und stimmte am 21.12.2026 mit ihr ueberein. Faengt dieselben Zeiten ein wie die Filiale Am Emaillierwerk. Zwei getrennte Filialseiten, die zufaellig gleich oeffnen (taeglich 08:00-21:00), kein Textbaustein.",
  "osm_id": "node/1406092119",
  "schema": 1,
- "sort_text_alphabetically": true,
+ "sort_text_alphabetically": false,
  "tags": [
   "fulda-supermarket"
  ],
- "url": "https://filialen.aldi-sued.de/hessen/fulda-kohlhaus/keltenstrasse-20"
+ "url": "https://filialen.aldi-sued.de/hessen/fulda-kohlhaus/keltenstrasse-20",
+ "subtractive_selectors": []
 }

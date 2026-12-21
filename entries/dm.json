@@ -1,18 +1,16 @@
 {
  "added": "2026-07-26",
- "captured_sample": "08:00 - 20:00 Uhr 08:00 - 20:00 Uhr 08:00 - 20:00 Uhr 08:00 - 20:00 Uhr 08:00 - 20:00 Uhr 09:00 - 19:00 Uhr Dienstag Donnerstag Freitag Geschlossen Mittwoch Montag Samstag Sonntag Öffnungszeiten",
+ "captured_sample": "Monday 08:00-20:00, Tuesday 08:00-20:00, Wednesday 08:00-20:00, Thursday 08:00-20:00, Friday 08:00-20:00, Saturday 09:00-19:00, Sunday 00:00-00:00",
  "fetch_backend": "html_webdriver",
- "filter": "xpath:(//h2[contains(normalize-space(.),\"Öffnungszeiten\")])/parent::*",
+ "filter": "json:$..openingHoursSpecification",
  "name": "dm",
  "osm_id": "node/12463473267",
  "schema": 1,
- "sort_text_alphabetically": true,
+ "sort_text_alphabetically": false,
  "tags": [
   "fulda-chemist"
  ],
  "url": "https://www.dm.de/store/d398/fulda/bahnhofstrasse-18",
- "subtractive_selectors": [
-  "xpath://*[@data-dmid=\"store-page-openingBanner-changed-openingHours\"]"
- ],
- "note": "2026-12-16: Der Hinweis \"Dieser dm-Markt hat am Samstag, 12.12. abweichende Öffnungszeiten\" wandert jede Woche weiter und nennt keine Zeiten; er wird abgezogen. Die Wochentabelle beginnt bei heute, deshalb sortiert."
+ "subtractive_selectors": [],
+ "note": "2026-12-21: JSON-LD statt sichtbarem Block. Die sichtbare Tabelle zeigt die naechsten sieben Tage ab heute und ersetzt die Regelzeit an Feiertagen durch den Feiertagshinweis; das loeste jede Weihnachts- und Osterwoche aus. Das JSON-LD traegt nur die Regelwoche und stimmte am 21.12.2026 mit ihr ueberein."
 }
