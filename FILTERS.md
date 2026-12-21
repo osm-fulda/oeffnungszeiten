@@ -48,6 +48,16 @@ Use JSON-LD when the visible page offers nothing better: no usable anchor, only 
 (`iJkyRv` from styled-components), a live open/closed widget inside the block, or a candidate that
 changedetection's own browser cannot find (Vergölst). Note the reason in the entry.
 
+A **rolling seven-day window** is the one case where the visible block is itself the noise. dm and
+Aldi Süd show the next seven days from today and put the holiday notice where the regular time
+stood, so the regular line vanishes for real, and no ignore pattern can stop that without also
+hiding a real change. Each holiday fires twice, entering the window and leaving it: about twenty
+alerts a year per watch. Their JSON-LD carries only the regular week (Friday 25.12. still reads
+08:00-20:00), and it comes from the same store system as the visible table, so it is not the
+unmaintained block the rule above warns about. Check the agreement once when switching, and only
+where the JSON-LD itself stays free of holidays: Rossmann's turns Friday into `00:00-00:00` and
+gains nothing.
+
 1. **Visible hours block**: heading-anchored (case 2), stable class/id (case 3), or day-anchored
    text (case 10); if the heading and the hours are separate boxes, the heading's next sibling
    (case 2b); if the week is split across siblings, their common ancestor (case 11)
