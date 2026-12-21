@@ -319,7 +319,8 @@ Handled globally, not per watch, via `settings.application.global_ignore_text`:
 - the page **echoing our own IP** back (PROSOL `Client-IP:…`)
 - **holiday notices**: a line naming a public holiday (Heiligabend, Silvester, Neujahr, Ostern,
   Pfingsten, Himmelfahrt, Fronleichnam, Tag der Arbeit, Tag der Deutschen Einheit, Rosenmontag) or a
-  date from 23.12. to 06.01., 1 May or 3 October. One-off hours are not entered in OSM, so these
+  date from 23.12. to 06.01., 1 May or 3 October, plus the headings that frame such notices
+  ("Sonderöffnungszeiten", "Weihnachten 2026"). One-off hours are not entered in OSM, so these
   only cost a review each, and they come in waves: twelve Happ branches post the same four lines
   within days of each other.
 
@@ -336,6 +337,7 @@ swallow:
 | `Sommer (1. Mai bis 31. Oktober) · Mi. bis Sa. …` | a weekday range is a regular week; 1 May or 3 October followed by `bis` is a season |
 | `Montag: Ruhetag (außer 28.12.)` | `Ruhetag` is regular |
 | `August-Rosterg-Str. 20` | `Ostern`, `Pfingsten` only as whole words |
+| `Sonderöffnungszeiten ab 01.03.: Mo-Fr 9-18` | the same `ab` + date rule; `Weihnachtsmarkt` is not `Weihnachten` |
 
 The cost is lines that carry the date on one line and the time on the next
 ("Montag, Dienstag und Mittwoch (21., 22. und 23.12.):"): only the first is ignored, so such a
