@@ -1,0 +1,14 @@
+{
+ "added": "2026-12-22",
+ "captured_sample": "Unsere Oeffnungszeiten: Montag - Samstag 17.30 - 24.00 Uhr Sonn- und Feiertage 11.30 - 14.30 Uhr und 17.30 - 24.00 UhrUm Tischreservierungen an den Wochenenden wird gebeten unter : Restaurant Kreta : Fon. 0661 / 96 21 83 33",
+ "filter": "xpath://div[contains(concat(\" \",normalize-space(@class),\" \"),\" TextObject \")][contains(.,\"ffnungszeiten\")]",
+ "lang": "de",
+ "name": "Kreta",
+ "note": "2026-12-22: Die Seite ist ein Frameset; beobachtet wird der Inhaltsframe body_kontakt.html, der die Zeiten im Klartext traegt. Sie schreibt \"Oeffnungszeiten\", deshalb ankert der Filter auf \"ffnungszeiten\".",
+ "osm_id": "node/9863762419",
+ "schema": 1,
+ "tags": [
+  "fulda-restaurant"
+ ],
+ "url": "http://s620433958.website-start.de/Kontakt/body_kontakt.html"
+}
