@@ -1,9 +1,10 @@
 {
  "added": "2026-09-20",
- "captured_sample": "ÖffnungszeitenGroßenlüderMontag 09:00 - 12:00 UhrDienstag 09:00 - 12:00 Uhr und 14:00 - 16:00 UhrMittwoch 09:00 - 12:00 UhrDonnerstag 09:00 - 12:00 Uhr und 14:00 - 16:00 UhrFreitag 14:00 - 16:00 UhrFl",
- "filter": "xpath://main",
+ "captured_sample": "Öffnungszeiten Großenlüder Montag 09:00 - 12:00 Uhr Dienstag 09:00 - 12:00 Uhr und 14:00 - 16:00 Uhr … Hosenfeld Montag 09:00 - 12:00 Uhr …",
+ "filter": "xpath://cms-richtext[contains(.,\"Öffnungszeiten\")][contains(.,\"Montag\")]",
  "lang": "de",
  "name": "Raiffeisen",
+ "note": "2026-12-08: //main nahm einen Cookie-Platzhalter mit, der vor die Tabelle rutschte (Issue #222); jetzt nur der Textblock mit der Tabelle.",
  "osm_id": "way/89715631",
  "schema": 1,
  "tags": [

@@ -926,6 +926,74 @@ def collect(html, lang, page_text_len=None, name=None):
 
 
 # --------------------------------------------------------------------------- #
+# Content the page loads after the fact, from a URL it names
+# --------------------------------------------------------------------------- #
+# Shopware 5 ships a "Einkaufswelt" as an empty placeholder and fills it by XHR from the URL in
+# `data-controllerUrl` (vanilleladen.de/oeffnungszeiten-anfahrt: menu and footer in the page,
+# the hours only in /widgets/emotion/…). That URL answers a plain fetch, so it needs no browser
+# — it is the same move as watching the Uberall API instead of the Matratzen Concord page.
+AJAX_TAG = re.compile(r'<[a-z][^>]*\sdata-ajax\s*=\s*["\']true["\'][^>]*>', re.I)
+AJAX_URL = re.compile(r'\sdata-controllerUrl\s*=\s*["\']([^"\']+)["\']', re.I)
+
+
+def fragment_urls(html, base):
+    """URLs a page names for content it loads by JavaScript; same host only.
+
+    >>> fragment_urls('<div class="emotion--wrapper" style="display: none" '
+    ...     'data-controllerUrl="/widgets/emotion/index/emotionId/18/secret//controllerName/campaign" '
+    ...     'data-ajax="true"></div>', 'https://www.vanilleladen.de/oeffnungszeiten-anfahrt')
+    ['https://www.vanilleladen.de/widgets/emotion/index/emotionId/18/secret//controllerName/campaign']
+    >>> fragment_urls('<div data-ajax="true" data-controllerUrl="https://other.example/x">', 'https://shop.de/')
+    []
+    >>> fragment_urls('<div data-controllerUrl="/x" data-ajax="false">', 'https://shop.de/')
+    []
+    """
+    import html as htmllib
+    from urllib.parse import urljoin, urlparse
+    host = urlparse(base).netloc.lower()
+    out = []
+    for tag in AJAX_TAG.findall(html):
+        m = AJAX_URL.search(tag)
+        if not m:
+            continue
+        u = urljoin(base, htmllib.unescape(m.group(1)))
+        if urlparse(u).netloc.lower() == host and u not in out:
+            out.append(u)
+    return out
+
+
+def week_coverage(ranked):
+    """How many weekdays the best real candidate names; 0 when there is none."""
+    return max((len(c.get('days') or ()) for c in ranked if c['strategy'] != 'whole page'),
+               default=0)
+
+
+def follow_fragments(html, url, ranked, lang, name=None):
+    """(fragment_url, html, ranked) when a fragment holds more of the week than the page.
+
+    Not only when the page has nothing: the vanilleladen.de page offered five candidates, all
+    built from a menu that happens to contain a weekday abbreviation, and none of them hours.
+    """
+    best, have = None, week_coverage(ranked)
+    for fu in fragment_urls(html, url):
+        try:
+            f_html = fetch_plain(fu)
+        except Exception as e:
+            print(f"  fragment {fu} not fetchable ({e})", file=sys.stderr)
+            continue
+        f_ranked = collect(f_html, lang, name=name)
+        if week_coverage(f_ranked) > have:
+            best, have = (fu, f_html, f_ranked), week_coverage(f_ranked)
+    return best
+
+
+def fragment_note(page_url):
+    return (f"Die Seite {page_url} lädt ihren Inhalt erst per JavaScript nach, von dieser URL. "
+            f"Der Watch liest sie direkt, ohne Browser. Baut der Betrieb die Seite um, ändert "
+            f"sich die URL; dann meldet der Filter-Ausfall das.")
+
+
+# --------------------------------------------------------------------------- #
 # Presentation
 # --------------------------------------------------------------------------- #
 def preview(text, width=150):
@@ -981,11 +1049,13 @@ def recipe(url, chosen, rendered, idx, uuid):
               + (" --render" if rendered else ""))
 
 
-def emit_entry(outdir, name, url, chosen, rendered, lang, osm_id=None, tags=None):
+def emit_entry(outdir, name, url, chosen, rendered, lang, osm_id=None, tags=None, note=None):
     """Write the entry file the PR workflow expects (CONCEPT.md)."""
     import cd_export
     entry = {"schema": 1, "name": name, "url": url, "lang": lang,
              "added": C.today()}
+    if note:
+        entry["note"] = note
     # Tag NAMES, never uuids — a tag uuid means nothing in another instance (cd_export.py).
     if tags:
         entry["tags"] = sorted({t.strip() for part in tags for t in part.split(",") if t.strip()})
@@ -1077,6 +1147,14 @@ def main():
     print(f"fetched: {len(html)} bytes ({'rendered' if rendered else 'plain'})")
 
     ranked = collect(html, args.lang, name=args.name)
+    page_url, note = url, None
+    if not rendered:
+        hit = follow_fragments(html, url, ranked, args.lang, args.name)
+        if hit:
+            url, html, ranked = hit
+            note = fragment_note(page_url)
+            print(f"the page loads its content from {url} — using that ({len(html)} bytes, "
+                  f"plain)")
     real = [c for c in ranked if c['strategy'] != 'whole page']
 
     # A plain fetch finding nothing is the signal that the page needs a browser. So is finding
@@ -1143,7 +1221,7 @@ def main():
         from urllib.parse import urlparse
         name = args.name or (w.get("title") if args.uuid else None) or urlparse(url).netloc
         path = emit_entry(args.emit, name, url, chosen, rendered, args.lang, args.osm_id,
-                          args.tags)
+                          args.tags, note)
         print(f"wrote entry file: {path}")
         if not args.tags:
             print("note: no --tags given - the watch will have no category grouping")
@@ -1160,6 +1238,8 @@ def main():
     body = {"include_filters": [chosen['filter']] if chosen['filter'] else []}
     if args.render:
         body["fetch_backend"] = "html_webdriver"
+    if url != page_url:
+        body["url"] = url       # the filter was found in the fragment, not on the page
     api.update(args.uuid, **body)
     api.recheck(args.uuid)
     print("applied + recheck queued.")

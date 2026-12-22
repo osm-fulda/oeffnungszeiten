@@ -314,6 +314,43 @@ def fold(kept):
     return folded, pairs
 
 
+def is_empty_alert(message):
+    r"""True for a watch alert whose diff holds no page text at all.
+
+    changedetection sends one when the checksum moved although the text did not: after an edit
+    to `global_ignore_text` (or any setting that shapes the checksum), every watch whose page
+    carries a newly ignored line rebaselines once. In December 2026 the holiday pattern did that
+    to every page with a Christmas notice, and each one arrived as a header and the guidance with
+    nothing between them. There is nothing to check in such a message, so it is not sent.
+
+    Only a watch alert qualifies, recognised by its `Hinweise:` block: a sync note or a manual
+    /notify without that block always goes through.
+
+    >>> is_empty_alert("Webseite: https://e.de/\nOpenStreetMap: https://osm.org/node/1\n\n"
+    ...                "Hinweise:\nZu tun: prüfen.")
+    True
+    >>> is_empty_alert("Webseite: https://e.de/\n(added) Mo 9-17\nHinweise:\nZu tun: prüfen.")
+    False
+    >>> is_empty_alert("Webseite: https://e.de/\n(added) \nHinweise:\nZu tun: prüfen.")
+    True
+    >>> is_empty_alert("Webseite: https://e.de/\nWarning, no filters were found\nHinweise:\nx")
+    False
+    >>> is_empty_alert("https://www.openstreetmap.org/changeset/1")   # no guidance block
+    False
+    """
+    lines = message.splitlines()
+    if not any(raw.strip() == TRAILER_MARK for raw in lines):
+        return False
+    while lines and LINK_LINE.match(lines[0].strip()):
+        lines.pop(0)
+    for raw in lines:
+        if raw.strip() == TRAILER_MARK:
+            return True
+        if DIFF_MARKER.sub("", raw.strip()).strip():
+            return False
+    return True
+
+
 def format_message(title, message, lead=None):
     r"""Render one notification as (plain_text, html).
 
@@ -845,6 +882,12 @@ def make_handler(session, book=None):
             # half, set by the same call: the alert that follows is the baseline swap.
             wants_thread = bool(payload.get("thread"))
             awaited = bool(book and not wants_thread and book.pending(page))
+            if not wants_thread and is_empty_alert(message):
+                if awaited:
+                    book.followed(page, None)      # the announced swap came; clear it quietly
+                log.info("skipped %s: alert without diff (checksum moved, text did not)", page)
+                self._reply(200, {"ok": True, "skipped": "empty diff"})
+                return
             thread = book.thread_for(page) if book and (wants_thread or awaited) else None
             text, formatted = format_message(title, message,
                                              lead=BASELINE_LEAD if awaited else None)

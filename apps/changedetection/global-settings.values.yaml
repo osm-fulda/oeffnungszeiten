@@ -30,7 +30,8 @@
         "/(?i)client-?ip ?:/",
         "/(?i)wir (öffnen|schließen) (heute|morgen|wieder)/",
         "/(?i)wir haben (aktuell|derzeit|momentan) (geschlossen|geöffnet)/",
-        "/(?i)^\\s*öffnungszeiten\\s+(geschlossen|öffnet|geöffnet)/"
+        "/(?i)^\\s*öffnungszeiten\\s+(geschlossen|öffnet|geöffnet)/",
+        "/(?i)^(?!.*\\bab\\s+(dem\\s+)?(\\d{1,2}\\.\\s?(\\d{1,2}\\.|(januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember))|\\d{4}|neujahr|sofort|jetzt|(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|mo|di|mi|do|fr|sa|so)s?\\.?\\b))(?!.*\\bwieder\\b)(?!.*\\b(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|mo|di|mi|do|fr|sa|so)s?\\.?\\s*(-|–|bis)\\s*(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|mo|di|mi|do|fr|sa|so)s?\\.?\\b)(?!.*ruhetag).*(heilig(er)?\\s*abend|hl\\.\\s*abend|silvester|sylvester|neujahr|weihnachtsfeiertag|\\b[12]\\.\\s*weihnachts(feier)?tag|zwischen den jahren|jahreswechsel|\\b2[3-9]\\.\\s?12\\b|\\b3[01]\\.\\s?12\\b|\\b2[3-9]\\.\\s?dezember|\\b3[01]\\.\\s?dezember|\\b0?[1-6]\\.\\s?0?1\\.(\\s?20)?2?\\d\\b|\\b0?[1-6]\\.\\s?januar|karfreitag|karsamstag|\\boster(n|sonntag|montag|feiertage?)\\b|\\bpfingst(en|sonntag|montag|feiertage?)\\b|himmelfahrt|fronleichnam|tag der (deutschen )?einheit|tag der arbeit|\\b0?1\\.\\s?(0?5\\.|mai)(?!\\s*(bis|-|–))|\\b0?3\\.\\s?(10\\.|oktober)(?!\\s*(bis|-|–))|rosenmontag|fastnacht|faschingsdienstag|\\bweihnachten\\b|sonder\\s*-?\\s*öffnung)/"
       ],
       "global_subtractive_selectors": [],
       "ignore_whitespace": true,
@@ -45,7 +46,7 @@
     },
     "requests": {
       "default_ua": {
-        "html_requests": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        "html_requests": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36",
         "html_webdriver": null
       },
       "jitter_seconds": 0,

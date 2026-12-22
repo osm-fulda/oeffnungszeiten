@@ -553,8 +553,13 @@ def watching(url, entries="entries"):
     return hits
 
 
-def fetch(url, lang, name=None):
-    """(html, ranked candidates). Raises Refused with a readable reason."""
+def fetch(url, lang, name=None, follow=False):
+    """(url, html, ranked candidates). Raises Refused with a readable reason.
+
+    With `follow`, a fragment the page loads by JavaScript replaces the page when it holds more
+    of the week (filter_wizard.follow_fragments); the returned url is then the fragment's. Only
+    a new watch follows: a correction compares against the entry's own url.
+    """
     import filter_wizard as W
     try:
         html = W.fetch_plain(url)
@@ -563,6 +568,10 @@ def fetch(url, lang, name=None):
                       f"blockt der Anbieter vermutlich Rechenzentren — dann trägt der Fall "
                       f"in `blocked-hosts.txt` mehr als ein Watch.")
     ranked = W.collect(html, lang, name=name)
+    if follow:
+        hit = W.follow_fragments(html, url, ranked, lang, name)
+        if hit:
+            url, html, ranked = hit
     real = [c for c in ranked if c["strategy"] != "whole page"]
     if not real:
         raise Refused(
@@ -572,7 +581,7 @@ def fetch(url, lang, name=None):
             "erst, wenn JavaScript gelaufen ist. Der erste Fall ist der häufigere — gemessen "
             "11 von 12. Probier die Unterseite und öffne ein neues Issue damit. Für den "
             "zweiten Fall braucht es einen Browser, den dieser Bot nicht hat.")
-    return html, ranked
+    return url, html, ranked
 
 
 def unfence(text):
@@ -1024,7 +1033,7 @@ def main():
             path = os.path.join(args.entries, dup)
             entry = json.load(open(path, encoding="utf-8"))
             lang = entry.get("lang") or f["lang"]
-            html, ranked = fetch(f["url"], lang, entry.get("name"))
+            _, html, ranked = fetch(f["url"], lang, entry.get("name"))
             import filter_wizard as W
             current = W.capture(html, entry.get("filter"))
             if args.command == "candidates":
@@ -1079,9 +1088,21 @@ def main():
                      f"(`{record.get('reason')}`), war aber ab {record.get('recheck')} wieder "
                      f"anzusehen. Der Eintrag kommt beim Bauen aus `no-watch.json` heraus, im "
                      f"selben Pull Request. Was damals dort stand: {record.get('note')}"] + notes
-        html, ranked = fetch(f["url"], f["lang"], f["name"])
+        src, html, ranked = fetch(f["url"], f["lang"], f["name"], follow=True)
+        note = None
+        if src != f["url"]:
+            import filter_wizard as W
+            dup, _ = already_watched(src, None, args.entries)
+            if dup:
+                raise Refused(f"Diese Seite lädt ihren Inhalt von {src} nach, und die wird "
+                              f"schon beobachtet: `entries/{dup}`.")
+            note = W.fragment_note(f["url"])
+            notes = [f"ℹ Die Seite lädt ihre Inhalte erst per JavaScript nach, von {src}. "
+                     f"Diese URL liefert sie ohne Browser; die Kandidaten unten stammen von "
+                     f"dort, und der Watch zeigt auch dorthin."] + notes
         if args.command == "candidates":
-            write(args.out, "comment.md", candidates_comment(f, ranked, len(html), notes))
+            write(args.out, "comment.md",
+                  candidates_comment({**f, "url": src}, ranked, len(html), notes))
             write(args.out, "candidates.json", json.dumps(ranked, ensure_ascii=False, indent=1))
             return 0
 
@@ -1092,8 +1113,8 @@ def main():
                           f"neu und such aus der neuen Liste.")
         cand = ranked[pick - 1]
         import filter_wizard as W
-        path = W.emit_entry(os.path.join(args.out, "entry"), f["name"], f["url"], cand,
-                            False, f["lang"], f["osm_id"], f["tags"])
+        path = W.emit_entry(os.path.join(args.out, "entry"), f["name"], src, cand,
+                            False, f["lang"], f["osm_id"], f["tags"], note)
         slug = os.path.basename(path)[:-len(".json")]
         if due:
             # A page may sit in exactly one of the two lists, so the record has to go in the
@@ -1101,7 +1122,7 @@ def main():
             write(args.out, "no-watch.json", drop_block(f["url"], args.absences))
         write(args.out, "pr-body.md", pr_body(f, cand, f"entries/{slug}.json", args.issue, notes))
         write(args.out, "meta.json", json.dumps(
-            {"slug": slug, "name": f["name"], "url": f["url"], "pick": pick,
+            {"slug": slug, "name": f["name"], "url": src, "pick": pick,
              "branch": f"watch/{slug}", "entry": path, "drops_block": bool(due),
              "title": f"watch: {f['name']}"}, ensure_ascii=False, indent=1))
         return 0

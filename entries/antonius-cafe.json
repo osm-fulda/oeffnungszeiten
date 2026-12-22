@@ -1,14 +1,14 @@
 {
  "added": "2026-07-25",
- "captured_sample": "Kontakt antonius Café An St. Kathrin 4 36041 Fulda Mario Weigel Tel. 0661 - 10 97 424 Fax: 0661 - 10 97 481 antonius-cafe@antonius.de Unsere Öffnungszeiten Mo. 8.00 bis 17.30 Uhr Di. 8.00 bis 17.30 Uh",
+ "captured_sample": "Mo. - Fr. 8.00 - 17.30 Uhr Sa. Ruhetag So. 14.00 - 17.30 Uhr",
  "fetch_backend": "system",
- "filter": "xpath://div[contains(@class,\"ce_text\")][.//strong[contains(.,\"Öffnungszeiten\")]]",
+ "filter": "xpath:(//strong[contains(.,\"Öffnungszeiten\")]/following::table)[1]",
  "name": "antonius Café",
- "note": "Auf die Cafe-Seite umgehaengt; XPath-Filter auf den Oeffnungszeiten-Block (kontakt.html fuehrte einen Veranstaltungskalender).",
+ "note": "Auf die Cafe-Seite umgehaengt; XPath-Filter auf den Oeffnungszeiten-Block (kontakt.html fuehrte einen Veranstaltungskalender). 2026-12-08: antonius.de neu aufgebaut: der ce_text-Filter traf zweimal und erfasste den Block doppelt; jetzt die Tabelle wie beim Schwester-Eintrag antonius-cafe-2.",
  "osm_id": "node/1479400272",
  "schema": 1,
  "tags": [
   "fulda-restaurants"
  ],
- "url": "https://www.antonius.de/einkaufen/antonius-cafe.html"
+ "url": "https://www.antonius.de/gastronomie-einkaufen/gastronomie/antonius-cafe.html"
 }

@@ -4,10 +4,11 @@
  "fetch_backend": "system",
  "filter": "xpath:(//strong[contains(normalize-space(.),\"Öffnungszeiten\")])/parent::*/parent::*",
  "name": "g:artentreff",
+ "note": "2026-12-08: antonius.de neu aufgebaut, neue Adresse; der Filter greift unverändert.",
  "osm_id": "node/12870729885",
  "schema": 1,
  "tags": [
   "fulda-cafe"
  ],
- "url": "https://www.antonius.de/einkaufen/gartentreff.html"
+ "url": "https://www.antonius.de/gastronomie-einkaufen/gastronomie/gartentreff.html"
 }

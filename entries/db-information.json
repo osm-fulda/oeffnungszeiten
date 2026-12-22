@@ -1,13 +1,14 @@
 {
  "added": "2026-08-13",
- "captured_sample": "Montag bis FreitagMo – Fr06:00 – 22:30Von 6 Uhr bis 22 Uhr 30SamstagSa06:30 – 22:30Von 6 Uhr 30 bis 22 Uhr 30SonntagSo, inkl. Feiertage07:00 – 22:30Von 7 Uhr bis 22 Uhr 30inkl. Feiertage Montag bis SonntagMo – So, inkl. Feiertage06:00 – 22:25Von 6 Uhr bis 22 Uhr 25inkl. Feiertage Montag bis SonntagMo – So, inkl. Feiertage06:00 – 22:30Von 6 Uhr bis 22 Uhr 30inkl. Feiertage Montag bis SonntagMo – So",
+ "captured_sample": "Mo – So 06:00 – 22:30 inkl. Feiertage",
  "fetch_backend": "system",
- "filter": "xpath://*[contains(concat(\" \",normalize-space(@class),\" \"),\" opening-hours_container__o26VY \")]",
+ "filter": "xpath://*[@data-testid=\"service-card--informationCounter\"]//dl//*[@aria-hidden=\"true\"]",
  "name": "DB Information",
  "osm_id": "way/1284529861",
  "schema": 1,
  "tags": [
   "fulda-information"
  ],
- "url": "https://www.bahnhof.de/fulda"
+ "url": "https://www.bahnhof.de/fulda",
+ "note": "2026-12-16: Der alte Filter (Klasse opening-hours_container) traf alle sechs Service-Karten des Bahnhofs. Jetzt nur die Karte informationCounter (\"DB Information\") und davon nur die sichtbaren Teile: der Screenreader-Text daneben (\"Von 6 Uhr\" / \"von 6 Uhr\") wechselte die Schreibweise und löste allein einen Alarm aus. bahnhof.de leitet auf db.info weiter."
 }

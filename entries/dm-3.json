@@ -1,15 +1,16 @@
 {
  "added": "2026-09-08",
- "captured_sample": "08:30 - 20:00 Uhr 08:30 - 20:00 Uhr 08:30 - 20:00 Uhr 08:30 - 20:00 Uhr 08:30 - 20:00 Uhr 08:30 - 20:00 Uhr Dienstag Donnerstag Freitag Geschlossen Mittwoch Montag Samstag Sonntag Öffnungszeiten",
+ "captured_sample": "Monday 08:30-20:00, Tuesday 08:30-20:00, Wednesday 08:30-20:00, Thursday 08:30-20:00, Friday 08:30-20:00, Saturday 08:30-20:00, Sunday 00:00-00:00",
  "fetch_backend": "html_webdriver",
- "filter": "xpath:(//h2[contains(normalize-space(.),\"Öffnungszeiten\")])/parent::*",
+ "filter": "json:$..openingHoursSpecification",
  "name": "dm",
- "note": "Filiale Am Emaillierwerk, seit dem 28.08.2026 wieder offen. Angelegt wie die anderen beiden dm-Maerkte: die Seite beginnt die Woche beim heutigen Tag, deshalb sort_text_alphabetically.",
+ "note": "2026-12-21: JSON-LD statt sichtbarem Block. Die sichtbare Tabelle zeigt die naechsten sieben Tage ab heute und ersetzt die Regelzeit an Feiertagen durch den Feiertagshinweis; das loeste jede Weihnachts- und Osterwoche aus. Das JSON-LD traegt nur die Regelwoche und stimmte am 21.12.2026 mit ihr ueberein.",
  "osm_id": "node/1465073366",
  "schema": 1,
- "sort_text_alphabetically": true,
+ "sort_text_alphabetically": false,
  "tags": [
   "fulda-chemist"
  ],
- "url": "https://www.dm.de/store/d2gb/fulda/am-emaillierwerk-1"
+ "url": "https://www.dm.de/store/d2gb/fulda/am-emaillierwerk-1",
+ "subtractive_selectors": []
 }

@@ -1,14 +1,14 @@
 {
  "added": "2026-08-03",
- "captured_sample": "Kontakt: antonius Hof Saturnstraße 14 36041 Fulda-Haimbach Reservierungen & Anfragen Tel.: 0661-1097720 Mail: hofcafe@antonius.de Öffnungszeiten Hofcafé So. & Mo. Ruhetag Di., Do. & Fr. 09.00 bis 17.0",
+ "captured_sample": "Hofcafé am antonius Hof Saturnstraße 14 36041 Fulda-Haimbach Öffnungszeiten: So. + Mo. Ruhetag Di., Do. + Fr. 09.00 bis 17.00 Uhr Mi. 09.00 bis 21.00 Uhr",
  "fetch_backend": "system",
- "filter": "xpath:(//p[contains(normalize-space(.),\"Öffnungszeiten\")])/parent::*",
+ "filter": "xpath:(//strong[contains(normalize-space(.),\"Öffnungszeiten\")])/parent::*/parent::*",
  "name": "antonius Cafe",
- "note": "Die Erkennung folgte /herstellung/kontakt.html, das 404 liefert. Die Zeiten des Hofcafes stehen auf der antonius-hof-Seite selbst, dem website-Tag aus OSM.",
+ "note": "Die Erkennung folgte /herstellung/kontakt.html, das 404 liefert. Die Zeiten des Hofcafes stehen auf der antonius-hof-Seite selbst, dem website-Tag aus OSM. 2026-12-08: antonius.de neu aufgebaut: die antonius-hof-Seite leitet auf eine Übersicht ohne Zeiten um, das Hofcafé hat jetzt eine eigene Seite.",
  "osm_id": "node/13196229569",
  "schema": 1,
  "tags": [
   "fulda-cafe"
  ],
- "url": "https://www.antonius.de/herstellung/antonius-hof.html"
+ "url": "https://www.antonius.de/gastronomie-einkaufen/gastronomie/antonius-hofcafe.html"
 }

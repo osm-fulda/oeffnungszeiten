@@ -1,17 +1,18 @@
 {
  "added": "2026-10-04",
- "captured_sample": "ÖffnungszeitenSo.geschlossenMo.08:00 - 20:00Di.08:00 - 20:00Mi.08:00 - 20:00Do.08:00 - 20:00Fr.08:00 - 20:00Sa.08:00 - 20:00- DHL Packstation",
+ "captured_sample": "Mo 08:00-20:00, Tu 08:00-20:00, We 08:00-20:00, Th 08:00-20:00, Fr 08:00-20:00, Sa 08:00-20:00",
  "fetch_backend": "html_webdriver",
- "filter": "xpath:(//h3[contains(normalize-space(.),\"Öffnungszeiten\")])/parent::*",
+ "filter": "json:$..openingHours",
  "lang": "de",
  "name": "ALDI SÜD (Künzell, In den Gründen 4)",
- "note": "2026-10-04: Wie die anderen ALDI-Eintraege: einfacher Abruf 403, gerendert geht es.",
+ "note": "2026-12-21: JSON-LD statt sichtbarem Block. Die sichtbare Tabelle zeigt die naechsten sieben Tage ab heute und ersetzt die Regelzeit an Feiertagen durch \"geschlossen Sonderoeffnungszeiten\"; das loeste jede Weihnachts- und Osterwoche aus. Das JSON-LD traegt nur die Regelwoche und stimmte am 21.12.2026 mit ihr ueberein. Einfacher Abruf gibt 403, deshalb weiter gerendert.",
  "osm_id": "way/141501274",
  "schema": 1,
- "sort_text_alphabetically": true,
+ "sort_text_alphabetically": false,
  "tags": [
   "lkfulda-kuenzell",
   "lkfulda-supermarket"
  ],
- "url": "https://filialen.aldi-sued.de/hessen/kuenzell/in-den-gruenden-4"
+ "url": "https://filialen.aldi-sued.de/hessen/kuenzell/in-den-gruenden-4",
+ "subtractive_selectors": []
 }

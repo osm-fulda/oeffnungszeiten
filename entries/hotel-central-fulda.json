@@ -1,13 +1,14 @@
 {
  "added": "2026-08-13",
- "captured_sample": "Telefonisch erreichbar 0049 661 75335Montag bis Freitag 07:00 Uhr bis 20:00 UhrSamstag 08:00 Uhr bis 18:00 UhrSonn- und Feiertage 08:00 Uhr bis 12:00 Uhr",
+ "captured_sample": "Telefonisch erreichbar 0049 661 75335 Montag bis Freitag 07:00 Uhr bis 18:00 Uhr Samstag 08:00 Uhr bis 18:00 Uhr Sonn- und Feiertage 08:00 Uhr bis 12:00 Uhr",
  "fetch_backend": "system",
- "filter": "xpath://div[contains(translate(.,\"MONTAGDIESWCHRFPÄÖÜB\",\"montagdieswchrfpäöüb\"),\"montag\")][not(.//div[contains(translate(.,\"MONTAGDIESWCHRFPÄÖÜB\",\"montagdieswchrfpäöüb\"),\"montag\")])]",
+ "filter": "xpath://div[contains(.,\"Telefonisch erreichbar\")][not(.//div[contains(.,\"Telefonisch erreichbar\")])]",
  "name": "HOTEL CENTRAL FULDA",
  "osm_id": "node/773213037",
  "schema": 1,
  "tags": [
   "fulda-hotel"
  ],
- "url": "https://www.hotel-central-fulda.de/"
+ "url": "https://www.hotel-central-fulda.de/",
+ "note": "2026-12-16: Beobachtet wird die telefonische Erreichbarkeit (Rezeption), kein opening_hours in OSM. Der Filter war auf das innerste div mit \"montag\" gebaut und sprang nach einem Umbau auf den Check-in-Block; jetzt am Text \"Telefonisch erreichbar\" verankert."
 }
