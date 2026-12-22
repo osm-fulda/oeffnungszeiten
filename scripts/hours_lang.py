@@ -20,7 +20,9 @@ LANGS = {
         # headings that introduce an hours block, used to anchor XPaths
         "keywords": ["Öffnungszeiten", "ÖFFNUNGSZEITEN", "öffnungszeiten", "Öffnungszeit",
                      "ÖFFNUNGSZEIT", "Sprechzeiten", "SPRECHZEITEN", "Sprechstunde",
-                     "Geschäftszeiten", "Servicezeiten", "Öffnung"],
+                     "Geschäftszeiten", "Servicezeiten", "Öffnung",
+                     # without the umlaut, on pages typed on keyboards that had none
+                     "Oeffnungszeiten", "OEFFNUNGSZEITEN", "oeffnungszeiten", "Oeffnungszeit"],
         # substrings that mark an element's class/id as an hours container
         "class_hints": ["oeffnungszeit", "offnungszeit", "öffnungszeit", "sprechzeit",
                         "opening", "openinghours", "open-hours", "openhours", "hours",
