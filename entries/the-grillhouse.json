@@ -1,9 +1,10 @@
 {
  "added": "2026-09-29",
- "captured_sample": "Turmstr. 13936093 Künzell / FuldaÖffnungszeiten: Sonntag - Donnerstag 17-21 UhrFreitag / Samstag 17-22 Uhr Tel: 0661 90033165",
- "filter": "xpath:(//p[contains(normalize-space(.),\"Öffnungszeiten\")])",
+ "captured_sample": "Küchenzeiten Dienstag bis Freitag und Sonntag 17 bis 21 Uhr, Samstag 17 bis 22 Uhr. Montag ist Ruhetag.",
+ "filter": "xpath://p[contains(.,\"Küchenzeiten\") and contains(.,\"Uhr\")]",
  "lang": "de",
  "name": "The Grillhouse",
+ "note": "Seit Dezember 2026 heisst der Block \"Küchenzeiten\" statt \"Öffnungszeiten\". Die Telefonzeit (\"Ruf uns von 12 bis 22 Uhr an\") steht daneben und bleibt draussen.",
  "osm_id": "node/2691153612",
  "schema": 1,
  "tags": [

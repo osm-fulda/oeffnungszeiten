@@ -1,9 +1,10 @@
 {
  "added": "2026-07-25",
- "captured_sample": "Montag & Dienstag: Ruhetag Mittwoch – Sonntag 12:00 – 15:00 Uhr 17:00 – 22:00 Uhr Küchenschluss: 14:15 Uhr & 21:15 Uhr",
+ "captured_sample": "Öffnungszeiten Mittwoch bis Sonntag geöffnet. Mittags 12–15 Uhr, abends 17–22 Uhr. Montag und Dienstag ist Ruhetag. Tisch reservieren …",
  "fetch_backend": "system",
- "filter": "xpath://div[contains(translate(.,\"MONTAGDIESWCHRFPÄÖÜB\",\"montagdieswchrfpäöüb\"),\"montag\")][not(.//div[contains(translate(.,\"MONTAGDIESWCHRFPÄÖÜB\",\"montagdieswchrfpäöüb\"),\"montag\")])]",
+ "filter": "xpath:(//h2[contains(normalize-space(.),\"Öffnungszeiten\")])/parent::*",
  "name": "Chaang Noi",
+ "note": "Regulaerer Block unter der h2 \"Öffnungszeiten\". Die Sonderzeiten (z. B. \"Öffnungszeiten im Dezember\") stehen in einem eigenen Block unter einer h3 und bleiben draussen; der fruehere Wochentag-Anker fasste nach dem Umbau der Seite fast die ganze Startseite.",
  "osm_id": "node/1333390898",
  "schema": 1,
  "tags": [
