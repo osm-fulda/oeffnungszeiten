@@ -1,10 +1,10 @@
 {
  "added": "2026-07-26",
- "captured_sample": "Öffnungszeiten Mo–Fr: 9:30–12:00 und 13:00–18:30 UhrSa: 9:30–16:00 Uhr",
+ "captured_sample": "Mo–Fr: 9:30–12:00 und 13:00–18:30 Uhr Sa: 9:30–16:00 Uhr",
  "fetch_backend": "system",
- "filter": "xpath:(//h2[contains(normalize-space(.),\"Öffnungszeiten\")])/parent::*",
+ "filter": "xpath://*[contains(concat(\" \",normalize-space(@class),\" \"),\" dab-store_hours \")]",
  "name": "Auf und Davon Bike",
- "note": "Eigene Seite des Fahrradladens, im OSM-Objekt seit 28.10.2026 als website eingetragen. Der Filter fasst den Block unter der Ueberschrift Öffnungszeiten, nur die Zeiten dieses Ladens; der einfache Abruf reicht, kein Browser. Die Startseite traegt im Fussbereich die Zeiten beider Laeden, die liest weiter auf-und-davon-outdoor-equipment.",
+ "note": "Eigene Seite des Fahrradladens, im OSM-Objekt seit 28.10.2026 als website eingetragen. Der Filter fasst nur die Zeiten in class=\"dab-store_hours\"; der Block unter der Ueberschrift Öffnungszeiten zog den ganzen Werbetext der Seite mit und meldete jede Textaenderung. Die Startseite traegt im Fussbereich die Zeiten beider Laeden, die liest weiter auf-und-davon-outdoor-equipment.",
  "osm_id": "node/1332272994",
  "schema": 1,
  "tags": [

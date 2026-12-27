@@ -1,13 +1,14 @@
 {
  "added": "2026-08-13",
- "captured_sample": "Öffnungszeiten des Stadtteiltreffs und Familienzentrums: Montag: 9 - 12 Uhr ab 17.08.2026 Dienstag: 14 - 17 Uhr Mittwoch: 9 - 12 Uhr 14 - 17 Uhr Donnerstag: 9 - 12 Uhr 14 - 17 Uhr Freitag: 14 - 17 Uhr Änderung Angebote: Mediatation findet dauerhaft nicht mehr statt. weitere Zeiten nach Vereinbarung oder je nach Angebot",
+ "captured_sample": "Montag 09:00 - 12:00 Uhr geschlossen Dienstag geschlossen 14:00 - 17:00 Uhr Mittwoch 09:00 - 12:00 Uhr 14:00 - 17:00 Uhr Donnerstag 09:00 - 12:00 Uhr 14:00 - 17:00 Uhr Freitag geschlossen 14:00 - 17:00 Uhr …",
  "fetch_backend": "system",
- "filter": "xpath:(//strong[contains(normalize-space(.),\"Öffnungszeiten\")])/parent::*/parent::*",
+ "filter": "xpath://*[contains(concat(\" \",normalize-space(@class),\" \"),\" oeffnungszeiten-inhalt \")]",
  "name": "Stadtteiltreff & Familienzentrum Nordend",
+ "note": "Neue Grümel-Seite seit Dezember 2026 (die alte Adresse leitet per 301 hierher); die offenen Treffzeiten stehen in class=\"oeffnungszeiten-inhalt\".",
  "osm_id": "node/11074153437",
  "schema": 1,
  "tags": [
   "fulda-community_centre"
  ],
- "url": "https://www.gruemel.de/Familien/2128-2374-Stadtteiltreff"
+ "url": "https://www.gruemel.de/familie-soziales-migration/stadtteiltreff-und-familienzentrum-nordend"
 }

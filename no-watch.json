@@ -3251,6 +3251,24 @@
    "recheck": "2027-04-01",
    "note": "antonius.de neu aufgebaut: die alte Seite leitet auf die Gastronomie-Übersicht um, der Biergarten hat keine eigene Seite mehr und taucht nur in einem News-Beitrag auf. Saisonbetrieb, im Frühjahr wieder nachsehen.",
    "osm_id": "node/13893748716"
+  },
+  {
+   "url": "https://www.bibkat.de/fulda-glaeserzell/",
+   "name": "Bücherei Gläserzell",
+   "reason": "anti-bot",
+   "established": "2026-12-27",
+   "recheck": "on-relocation",
+   "note": "Am 2026-12-27 entfernt: bibkat.de antwortet seit Dezember 2026 mit der Anubis-Sperrseite (\"Making sure you're not a bot!\"), im einfachen Abruf wie im Browser-Render. Zuletzt gesehen: Öffnungszeiten donnerstags, 16:30 - 18:30",
+   "osm_id": "node/726830530"
+  },
+  {
+   "url": "https://www.bibkat.de/fulda-galerie/openings/",
+   "name": "Bücherrei Fulda Galerie",
+   "reason": "anti-bot",
+   "established": "2026-12-27",
+   "recheck": "on-relocation",
+   "note": "Am 2026-12-27 entfernt: bibkat.de antwortet seit Dezember 2026 mit der Anubis-Sperrseite (\"Making sure you're not a bot!\"), im einfachen Abruf wie im Browser-Render. Zuletzt gesehen: dienstags: 16:00 bis 18:00 Uhr donnerstags: 16:00 bis 18:00 Uhr dienstags: 16:00",
+   "osm_id": "node/12865486146"
   }
  ]
 }
